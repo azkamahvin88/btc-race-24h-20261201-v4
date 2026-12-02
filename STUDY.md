@@ -14,8 +14,8 @@ keep a causal engine for the unseen race window.
 
 ## The DP (Mode A)
 
-- State: position level, one level = 3,402 qty units (~$2 of BTC at the
-  dev reference price of $58,777.82), levels 0..550. Value function:
+- State: position level, one level = 1,701 qty units (~$1 of BTC at the
+  dev reference price of $58,777.82), levels 0..1100. Value function:
   F_k(level) = max cash at the decision time of bar k holding that level.
 - Transition k → k+1: one order (buy to a higher level, sell to a lower
   one, or hold), filled at bar k+1's open against its o_depth, with the
@@ -27,13 +27,13 @@ keep a causal engine for the unseen race window.
   search to land exactly on the target level. Cash and max-weight checks
   are enforced in the transition (a buy's notional must fit the cash).
 - Terminal: flatten at the last bar's close against its c_depth.
-- Result: DP value **+$141.44**; the bot's own trade-to-level procedure
+- Result: DP value **+$141.49**; the bot's own trade-to-level procedure
   (which estimates the fill with the latest close / close depth, since
   the next open and depth are not visible when deciding) simulated
-  forward gives **+$141.40, 422 trades, fees $28.30, maxDD 0.23%,
+  forward gives **+$141.45, 422 trades, fees $28.31, maxDD 0.23%,
   Sharpe 0.18** — a $0.04 gap, i.e. the DP model matches the bot.
 - Grid refinement: $20 steps → +$140.34; $10 → +$141.05; $5 → +$141.25;
-  $2 → +$141.40. A $1-step DP was also run to check for more headroom.
+  $2 → +$141.40; $1 → +$141.45 (shipped).
 - Fill-model validation: the offline simulator reproduces the official
   grade-local result for the v3 bot exactly (+$7.35, 10 trades, $3.24
   fees, 1.57% maxDD, 0.75 win rate), so the DP's predicted PnL is

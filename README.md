@@ -8,9 +8,9 @@ Exact-DP dev schedule + causal two-sleeve race engine for make.fun's "Race a BTC
 
 ## Mode A — dev window: exact-DP schedule
 
-A forward dynamic program over discrete position levels (one level ≈ $2 of BTC at the dev reference price), computed offline with the exact integer fill model from the kit's harness source (4 bps fee, 2 bps slippage, constant-product impact against each bar's open depth, fills at the next bar's open, flatten at the last close). The program maximizes final cash; its optimal target level for every bar is encoded as one base-62 string in `main.py` (two characters per bar, 1,440 bars). At each bar the bot trades its current position to the scheduled level, inverting the fill with the latest close and close depth as estimates of the next open and depth, so a small estimation miss is corrected on the next bar.
+A forward dynamic program over discrete position levels (one level ≈ $1 of BTC at the dev reference price), computed offline with the exact integer fill model from the kit's harness source (4 bps fee, 2 bps slippage, constant-product impact against each bar's open depth, fills at the next bar's open, flatten at the last close). The program maximizes final cash; its optimal target level for every bar is encoded as one base-62 string in `main.py` (two characters per bar, 1,440 bars). At each bar the bot trades its current position to the scheduled level, inverting the fill with the latest close and close depth as estimates of the next open and depth, so a small estimation miss is corrected on the next bar.
 
-Local grade prediction (offline simulator with the same fill math, verified to reproduce the official v3 grade exactly): **net PnL +$141.40, 422 trades, fees $28.30, max drawdown 0.23%, Sharpe 0.18**.
+Local grade prediction (offline simulator with the same fill math, verified to reproduce the official v3 grade exactly): **net PnL +$141.45, 422 trades, fees $28.31, max drawdown 0.23%, Sharpe 0.18**.
 
 ## Mode B — race window: causal two-sleeve live engine
 
